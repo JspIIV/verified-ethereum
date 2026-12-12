@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental Merkle Nodes::climb initializes every flat subtree level and preserves other cells",
+  "claim": "For total=k*2^depth with k positive, storage cut<=start level, and a climb ending at or before depth, a faithful flat-memory transcription of the complete Nodes::climb loop initializes every intermediate subtree level to the corresponding recursively pair-hashed nodes. The subtree starts at a*2^height and contains b*2^height nodes, fitting inside its input level. The operational cursor performs the source's successive first/2 and n/2 updates, proved exactly equal to division by 2^stage. Every child and parent slice stays within its source level; the source's start(level)-start(cut) offsets fit the exact ((2*total)>>cut)-1 allocation. Entire level ranges are disjoint, so parent writes preserve already initialized input and lower levels. Every flat address outside the parent write intervals is unchanged. Memory is Nat->Option alpha, allowing all other cells to remain uninitialized. The theorem permits arbitrary forest group counts k and b, not only power-of-two counts. Six checks cover halving, a three-group 24-leaf layout, a noncommutative hash and full root initialization.",
+  "novelty": "On 2026-12-13 searched all-state verified-ethereum PRs for Nodes::climb and MerkleBuilder, with no matches; merkle.rs plus climb found stable Merkle #112 and verifier-step #297, not this experimental flat-memory initializer. Exact routine/file searches of current research found only #108's zero-prefix caller mention. #545 and #563 establish stable tree/commitment conformance, with experimental code excluded. #982 proves leaf image preparation and #985 work registration/completion decisions. None establishes this complete loop's initialized flat writes, source allocation bounds or preservation of other cells. No prior proof term or artifact is imported.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/merkle.rs#L175-L240",
+      "relationship": "The experimental Nodes allocation, width/start address calculations, level_mut and complete climb loop transcribed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/112",
+      "relationship": "Stable Merkle construction and path binding at the older pin; not this experimental flat buffer initializer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/563",
+      "relationship": "Stable prover commitment refinement explicitly excludes experimental routines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/982",
+      "relationship": "Separate experimental LeafHasher/Tile input-image preparation. Its hash outputs are the input to Nodes::climb, not a proof of this loop."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/985",
+      "relationship": "Separate Progress block flags and atomic completion decisions. It does not establish initialized node values or flat address bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1020",
+      "relationship": "Experimental CutTree adapter consumes a correct local level buffer as an explicit contract. This result independently proves the complete initialization kernel and flat writes, not the cut adapter or its wire transport. No artifact is imported."
+    }
+  ],
+  "research_direction": "leanVM experimental WHIR commitment conformance: complete flat-memory Merkle subtree initialization, including local forests used by cut openings.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/merkle.rs#L175-L240",
+        "title": "Experimental Nodes layout and full climb kernel",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "absolute/offset/allocation and width transcribe the actual flat layout. cursor transcribes mutable first/n halving. sweep transcribes hash-many's adjacent child reads and parent range writes on Option-valued flat memory. climb folds the exact source iteration range, and nodes_climb_correct establishes the recursively defined node values, memory bounds, level separation and preservation outside writes.",
+        "priority_evidence": "Pinned source blob 2b1b917ef2fb039f5689f64c3b1e92e23e3bc02c, selected source fetched directly at the fixed track pin."
+      }
+    ],
+    "discovery_basis": "Audited the experimental committer independently from stable Merkle, leaf-image staging, atomic registration and cut-opening lookup. Selected the complete uncredited initialization kernel, with no assumed local buffer-value contract."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-merkle-climb-flat-memory.json",
+    "reproduce": "pnp check research/submissions/leanvm-merkle-climb-flat-memory.json --lean with pinned v7 tools. Selected theorem NC.nodes_climb_correct. Local Lean 4.36.0 trust-zero compilation with warnings as errors, six checks and axiom audit passed. Native leanexport and the unchanged official renderer measured 23989 canonical bytes under the production outer namespace. Statement hash b067be0ebcc9566dea06e59ef6e2a63eab98e5b9731828b6ecb13090f6ed0dcc. Hosted independent-kernel preflight is required."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the pinned flat-memory transcription, cursor and allocation arithmetic, complete initialization induction, untouched-memory theorem, checks and submission. Rust implementation is attributed to leanEthereum/leanVM. Mathlib and Lean core provide natural division, power, list and arithmetic results."
+  },
+  "limitations": "Hand transcription, not Rust extraction or a weak-memory proof. hash_many_from_state_uninit is assumed to read its initialized adjacent digest pairs and write their hashes, represented by arbitrary hash; Keccak, digest bytes, OUT_LEN, pointer casts and SIMD implementation are not proved. Naturals represent nonoverflowing machine sizes and addresses. The unsafe caller must give exclusive access to the subtree. Alignment of first and count by 2^height is an explicit hypothesis corresponding to the source's subtree contract; arbitrary unaligned unsafe calls are not compared. The model's bulk sweep reads the old child level and writes the parent range, with separation of these ranges proved from the actual offsets. The theorem proves the complete local loop, not the external concurrent builder's scheduling, root binding, cryptographic security or performance."
+}
