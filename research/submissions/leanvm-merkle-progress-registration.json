@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental Merkle block registration, exact completion and unique last-arrival decisions",
+  "claim": "For every power-of-two block size and a positive number of blocks, a line-cited transcription of Progress::claim and all_claimed rejects invalid shapes and mismatched declared counts, initializes its flag array on the first valid claim, and reports success for an aligned in-range block exactly when its flag was previously clear. A complete arbitrary claim trace, including duplicates and arbitrary ordering, ends with exactly the set of indices it registered; all_claimed is true exactly when that set is the entire block range. Distinct block indices address disjoint leaf intervals. When candidate block sizes divide the leaf count, equality of the stored block counts is equivalent to equality of sizes. For each Progress::arrive counter, any sequence of positive arrivals totaling the unit size returns false for every arrival except the final one, which returns true. The model preserves the swap's flag update even for a duplicate claim. Six executable checks cover alignment, non-power-of-two sizes, duplicates, shuffled complete coverage and unequal arrival weights.",
+  "novelty": "On 2026-12-12 searched all-state verified-ethereum PRs for Progress::claim, OnceLock, Progress with Merkle, and CutTree, and searched research at 64b9496d for Progress::, progress.claim and all_claimed. No proof of these experimental registration/completion routines was found. #108 mentions this file only as a consumer of the zero-prefix sponge; #112 and #563 concern stable tree/commitment conformance and assume different coordination. Open #982 proves the separate experimental leaf-image preparation and excludes scheduling. This contribution proves the complete block registration and completion decisions, not another leaf hashing or NTT lemma.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/merkle.rs#L243-L295",
+      "relationship": "Source of the lazy flag array, shape checks, count consistency, atomic flag swap, last-arrival counter and all-claimed predicate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/108",
+      "relationship": "Zero-prefix hashing, not Merkle work registration or completion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/563",
+      "relationship": "Stable-prover commitment refinement explicitly excludes experimental routines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/982",
+      "relationship": "Separate experimental reusable leaf-image staging. No proof term or definition is imported."
+    }
+  ],
+  "research_direction": "leanVM experimental WHIR commitment orchestration: exactly-once block registration and last-arrival completion decisions.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/merkle.rs#L266-L295",
+        "title": "Progress claim, arrive and all_claimed",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "valid and claim transcribe the guards, lazy allocation, stored count and flag swap. done interprets the flag-array all predicate. arrivals transcribes fetch_add's returned old value plus the increment. run iterates calls in any atomic linearization order.",
+        "priority_evidence": "Fixed track pin b813e679, file blob 2b1b917ef2fb039f5689f64c3b1e92e23e3bc02c; selected source lines fetched directly at the pin."
+      }
+    ],
+    "discovery_basis": "Audited the experimental committer separately from its stable predecessor and leaf-image preparation, then selected its uncredited registration/completion mechanism."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-merkle-progress-registration.json",
+    "reproduce": "pnp check research/submissions/leanvm-merkle-progress-registration.json --lean with pinned v7 tools. Selected theorem MP.progress_correct. Local Lean 4.36.0 trust-zero compilation, warnings as errors, six checks and axiom audit passed. Native leanexport and the unchanged official renderer measured 18702 canonical bytes under the production outer namespace. Hosted independent-kernel preflight is required."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the source transcription, registration trace and coverage proof, disjoint block bounds, last-arrival theorem, checks and submission. Rust implementation is attributed to leanEthereum/leanVM. Mathlib and Lean core supply finite-set, list and natural arithmetic results."
+  },
+  "limitations": "A hand transcription of the decision/state logic at atomic linearization points, not a mechanized Rust or weak-memory proof. Atomics, OnceLock initialization, Acquire/AcqRel visibility and allocation primitives are assumed to satisfy their documented semantics. Natural arithmetic assumes no machine overflow. The model does not prove Progress::new's per-level counter allocation or bounds on level/u supplied to arrive. Positive arrival weights summing exactly to the unit are a caller precondition; this does not prove the Merkle scheduler establishes it. Initial flag state is absent and accepted traces use one fixed power-of-two block size, as the caller requires. Rejections are represented by false with their flag state rather than Rust panic propagation. No initialized Merkle node, hash correctness, root conformance or performance claim is made."
+}
