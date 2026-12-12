@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove the experimental NTT planner terminates and covers every layer in order",
+  "claim": "For every positive lane count and worker count, every 0 <= start <= domain, and arbitrary cache budgets and worker-oversubscription log, the transcribed experimental NTT planner chooses a deep start between start and domain and a strictly positive gathered-pass capacity. Its from_fn iterator has exactly ceil((deep-start)/capacity) successful steps, at most deep-start. The theorem gives an exact per-step simulation from the initial cursor through the last partial pass, followed by None at the computed final cursor. Every emitted pass has a positive layer count bounded by capacity and ends at or before the deep start. Flattening all gathered layer intervals and appending the deep interval yields exactly List.range' start (domain-start), preserving order with no omitted or repeated layer. The single_gathered_pass predicate holds exactly when the number of successful gathered steps is one. Six executable checks cover empty, exact and partial schedules, a sub-row budget, and the two source architecture budget choices.",
+  "novelty": "On 2026-12-12 searched all-state verified-ethereum PRs and the current research branch for ntt/plan.rs, Plan::gathered, gathered passes, deep_start and rebuilds_from_lanes. No submission was found for this planner. Stable-prover NTT conformance #272 and whole stable commitment refinement #563 concern different Rust routines. The latter explicitly excludes the experimental prover. Experimental WHIR transpose work concerns its sparse arithmetic or strip buffers, not the experimental encoder's cache-dependent gathered/deep schedule. This proof transcribes fit, par_log, deep_start and the iterator transition, and connects their constructed plan to the caller's complete ordered layer sequence.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/plan.rs#L26-L141",
+      "relationship": "Rust planner implementation, including the minimum one-layer fit, parallelism clamp, deep start and mutable from_fn transition."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/encode.rs#L198-L250",
+      "relationship": "Consumer of the gathered passes followed by the optional deep pass. The theorem proves the corresponding abstract layer sequence, not the kernels executed in those passes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/272",
+      "relationship": "Earlier stable AdditiveNttF64 proof covers subspace tables and cached transforms. Its stable implementation has no experimental Plan::gathered iterator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/563",
+      "relationship": "Stable commitment-to-native-specification refinement explicitly leaves the experimental prover out of scope. No proof term or artifact from it is imported."
+    }
+  ],
+  "research_direction": "leanVM experimental WHIR Reed-Solomon encoder conformance, cache-dependent pass planning and ordered layer coverage.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/plan.rs#L26-L141",
+        "title": "Experimental NTT Plan constructor and gathered iterator",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Source of the scalar planner and exact increment/subtract closure modeled by next. The closed form of its cursor is proved to simulate every successful call and its termination.",
+        "priority_evidence": "Fixed track pin b813e679, file blob 569f980dbc0a9b94e40db58e1c8511b60650536c; local source and pinned source match."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/plan.rs#L144-L177",
+        "title": "Architecture-specific cache budgets and oversubscription",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Provides the two concrete L2/oversubscription settings checked by the examples. The theorem is parametric in these quantities.",
+        "priority_evidence": "Same pinned file and blob as the planner."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/encode.rs#L198-L250",
+        "title": "Experimental additive NTT transform pass sequence",
+        "authors": [
+          "leanEthereum/leanVM contributors",
+          "succinctlabs/flock contributors"
+        ],
+        "relationship": "Its gathered loop precedes the optional deep pass, motivating the concatenated interval trace.",
+        "priority_evidence": "Same pinned leanVM source tree."
+      }
+    ],
+    "discovery_basis": "Eliminated previously covered child grouping, stable copy_cyclic and stable commitment routines. Found the experimental planner and row-reconstruction routines absent from the searches, then selected the planner for a complete finite-iterator and ordered-coverage proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-experimental-ntt-plan.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-experimental-ntt-plan.json --lean using the pinned Policy v7 tools. Selected theorem NP.plan_correct. Local Lean 4.36.0 trust-zero compilation with warnings as errors passed, including six checks and the axiom audit. Local leanexport 3.1.0 plus the unchanged official renderer measured 9,671 canonical bytes under the bundle namespace shape. Hosted independent-kernel verification remains required."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the line-cited planner transcription, closed-form iterator simulation, interval-composition proof, six executable checks, prior-art search and submission. Rust planning decisions are attributed to leanEthereum/leanVM. Mathlib supplies natural-number logarithm, division and list-range lemmas."
+  },
+  "limitations": "This proves layer scheduling, not Reed-Solomon encoder values, butterfly arithmetic, memory initialization, unsafe-pointer access, row sinks, or cache/runtime performance. Each pass is interpreted as its stated contiguous interval; correctness of GatheredPass::run and DeepPass::run is not proved. Machine integers are modeled by naturals. Rust next_power_of_two().ilog2() on the positive worker count is represented by its ceiling-logarithm specification, and overflowing or otherwise undefined source primitive calls are outside the comparison. The six tests include both supported architecture constants but do not execute Rust. Source selection, reads_lanes, task sizing, row handover and deferred-output modes are not covered. The arbitrary cache-budget parameters generalize the two source settings; no optimal-cache-size claim is made."
+}
