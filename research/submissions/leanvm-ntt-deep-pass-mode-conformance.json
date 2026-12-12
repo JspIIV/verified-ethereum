@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental NTT DeepPass message, in-place and deferred modes have identical task payloads",
+  "claim": "For every positive lane count, task/message exponents and domain exponent with taskLog<=domainLog, the exact DeepPass source selection supplies each task the global cyclic-message segment at its task offset. If a task fits inside a message, the selected message slice is proved in bounds. If it spans messages, the message divides the task and the task offset is zero, validating the repeated-prefix scratch copy. Under the finite-slice extensional contract of run_layers, the with_message output and optional sink payload equal the direct cyclic-input transform. In-place execution on the same initial task chunk gives the same sink payload; defer=true preserves its input buffer, while defer=false writes the transformed task. Output and sink switches are independent. The constructed task count and length cover exactly the domain, every destination has a unique task/local coordinate, and both native callback row shifts are proved exact. Six checks cover small/large task branches, no-output sink mode, deferred and destructive modes and the one-word boundary.",
+  "novelty": "On 2026-12-13 searched all-state verified-ethereum PRs for DeepPass, ntt/deep.rs, and with_message with deep, and searched current research submissions for DeepPass and the exact source path. No overlap found. #973 covers cache-dependent layer planning, #975 the standalone replica-copy helper, #977 the separate lane-major initializer, and #978 grouped query reconstruction. None proves the deep pass's source/sink/output/defer mode correspondence. The result independently transcribes the complete per-task deep-pass orchestration and proves its complete domain partition; it is not another replica-copy or planner lemma.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/deep.rs#L33-L134",
+      "relationship": "DeepPass constructor, source dispatch, separate-message execution and in-place/deferred execution."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/563",
+      "relationship": "Stable-prover commitment refinement explicitly excludes the experimental prover."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/973",
+      "relationship": "Separate layer planner; source layouts, row sinks and pass implementations are excluded there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/975",
+      "relationship": "Standalone parallel replica copying. It does not prove DeepPass task construction, optional output, sink or deferred-mode behavior. No artifact is reused."
+    }
+  ],
+  "research_direction": "leanVM experimental WHIR encoder conformance: deep-pass task inputs, deferred materialization and sink/output consistency.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/deep.rs#L33-L134",
+        "title": "Experimental DeepPass execution modes",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "fromMessage/input transcribe off, from and the cyclic scratch-prefix copies. withMessage transcribes the independent output and sink switches. inPlace transcribes deferred scratch versus destructive execution. Task length/count and callback row addresses use the constructor's exact power-of-two geometry. run_layers is represented by a task-indexed finite-slice-extensional kernel.",
+        "priority_evidence": "Fetched at fixed track pin b813e679; pinned deep.rs file blob 84b109de60dd1b89d12489f769d592857b854b66. Full fetched source archived beside the proof."
+      }
+    ],
+    "discovery_basis": "Audited uncredited experimental deep/gathered pass implementations separately from the already proposed planner and memory helpers. Selected the complete deep-pass mode correspondence and task partition."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-ntt-deep-pass-mode-conformance.json",
+    "reproduce": "pnp check research/submissions/leanvm-ntt-deep-pass-mode-conformance.json --lean with pinned v7 tools. Selected theorem DP.deep_pass_correct. Lean 4.36.0 trust-zero compilation with warnings as errors and six checks passed. Allowed axioms only. Production-shaped native leanexport and the unchanged official renderer measured 17191 canonical bytes; statement hash 476be73e2a55408afdb99186952eaf912664226f0595f87f4106add00c9c148f. Hosted independent-kernel preflight remains required."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the pinned per-task execution transcription, cyclic-input and source-bound proofs, mode correspondence, domain partition, callback-index proof, checks and submission. Rust implementation is attributed to leanEthereum/leanVM. Mathlib and Lean core supply division, powers, lists and bitwise results."
+  },
+  "limitations": "This is a hand-transcribed per-task functional model plus complete task-partition proof, not a mechanized Rust memory-semantics or thread-pool proof. It assumes the run_layers kernel respects equality on its declared finite input slice and uses the same kernel semantics for source-copy and in-place execution. It does not prove field butterflies, Plan::log_task selection, source-conversion invariants before DeepPass::run, scratch allocation or streaming-copy implementations. Natural addresses assume nonoverflowing representable machine geometry. A task/message length is lanes times a power of two, as in the caller. In-place source chunks are assumed initially equal to the corresponding global cyclic-message segment. Callback effects are task-indexed payloads, not a claim about their parallel temporal order. No runtime/performance claim is made."
+}
