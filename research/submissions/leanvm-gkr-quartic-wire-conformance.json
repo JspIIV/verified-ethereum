@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental GKR quartic wire recovers the weighted child product",
+  "claim": "For arbitrary four child lines over a commutative characteristic-two ring, the experimental quartic summand emits the endpoint sum and degree-two through degree-four coefficients. The constant coefficient and these four terms reconstruct the weighted child product at every challenge.",
+  "novelty": "All-state PR and research searches for quartic_summand, quartic round messages and quaternary bus computation found no direct proof of the packed experimental wire formula.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/gkr.rs#L205-L222",
+      "relationship": "Pinned Rust implementation modeled by the theorem."
+    }
+  ],
+  "research_direction": "Conformance of the pinned experimental prover or compiler with its mathematical model.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Followed the two quadratic products and the characteristic-two cross-term extraction in the experimental GKR summand.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/gkr.rs#L205-L222",
+        "title": "Experimental quartic_summand",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Source for the operation sequence and its emitted values.",
+        "priority_evidence": "Git blob 507db516a3facffd85485f07eb73ec2569b8e9f8 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-gkr-quartic-wire-conformance.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-gkr-quartic-wire-conformance.json --lean. The selected theorem is QW.quartic_wire_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the Lean transcription and conformance proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model assumes exact reduced arithmetic, with XOR interpreted as addition. It excludes machine-level unreduced multiplication, the row aggregation schedule, Fiat-Shamir and soundness."
+}
