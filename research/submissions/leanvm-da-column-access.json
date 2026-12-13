@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove ordered LeanDA column extraction from packed blob rows",
+  "claim": "For a flat buffer of equally sized encoded blob rows, the LeanDA column accessor returns exactly one fixed-width cell per real row in row order. An out-of-range column produces no iterator.",
+  "novelty": "All-state PR and research searches for BlobMatrix column extraction and CELLS_PER_ROW found no formal claim on the bulk column accessor.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/96",
+      "relationship": "Single-cell Merkle verification covers commitment binding. This proof covers bulk extraction of all real cells in one column."
+    }
+  ],
+  "research_direction": "Use this lemma in data-availability clients that publish or consume columns and need to relate them to the row-major commitment input.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the pinned Rust operation and callers against existing submissions and proved its reusable interface in Lean.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_da/src/commit.rs#L51-L70",
+        "title": "BlobMatrix count, row and column accessors",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob 0fb5dbd5b3608c9589b171bd186d15c5b5d37e4d at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_da/src/lib.rs#L27-L44",
+        "title": "Fixed row and cell dimensions",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob 91714d8ce8fdcd67fbd7031bcf3e3cb4edc87b58 at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_da/src/commit.rs#L253-L266",
+        "title": "Source column consumer across multiple blob rows",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob 0fb5dbd5b3608c9589b171bd186d15c5b5d37e4d at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-da-column-access.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-da-column-access.json --lean. The selected theorem is DaColumn.column_exact."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the Lean model and proof. Rust sources are attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The input consists of complete codeword rows of the source dimensions. The theorem concerns column extraction, with encoded symbols taken as input."
+}
