@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental RingFold adds arbitrary chunks across factor boundaries",
+  "claim": "For any nonempty low factor table and valid destination interval, the RingFold chunk traversal adds the mapped factor product at each requested absolute index and leaves all other cells unchanged. Every consumed slot of the 64-product staging buffer has been overwritten, including both SIMD-width groups and scalar remainders, independent of old staging contents.",
+  "novelty": "All-state PR and research searches found the stable ring linear-map and equality-factor decomposition. The new result checks the experimental arbitrary-offset striping and stale product-buffer exclusion across 64-, 4- and 8-wide boundaries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/361",
+      "relationship": "Stable Frobenius expansion and equality split. The present theorem is parametric in the coordinate map and concerns experimental buffer boundaries."
+    }
+  ],
+  "research_direction": "Experimental WHIR deferred ring-weight reconstruction on streamed chunks.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the experimental arbitrary-start fold against direct quotient/remainder factor lookup, including its inner reusable product buffer.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ring_switch.rs#L275-L321",
+        "title": "Experimental RingFold add_chunk and fold_products",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Transcription of factor-boundary splitting, staging branches, and remainder-aware destination updates.",
+        "priority_evidence": "Git blob 9990782dc7838acd7656ac11ab882f9710523a5e at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-whir-ring-fold-arbitrary-chunk.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-whir-ring-fold-arbitrary-chunk.json --lean with the pinned toolchain. The selected theorem is RC.add_chunk_correct. Local Lean 4.36.0 trust-zero with warnings as errors and native canonical rendering were run."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the segmented update model and reusable staging proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The arithmetic is parametric in exact lane multiplication, addition and the coordinate map. The model checks indexing, update and initialization, abstracting bit-matrix folding, SIMD instruction behavior, allocation and machine overflow."
+}
