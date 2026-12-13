@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental Merkle absorption initializes all retained block tops with reusable scratch",
+  "claim": "For power-of-two leaf blocks, an aligned first index, and a cut fitting the 256-digest chunk, the modeled pinned absorb_bytes write logic yields the global Merkle node at each retained block-top index and preserves every output index outside that block. Cut zero writes leaf digests directly. A positive cut hashes chunks into the first scratch half, folds the adjacent-pair hashing steps through alternating halves, and copies the live top prefix from each chunk. The scratch contents may initially be arbitrary, including uninitialized entries. The proof derives exact chunk coverage and the global subtree value of each copied digest.",
+  "novelty": "On 2026-12-13 searched all-state GitHub PRs and current research for absorb_bytes and SCRATCH_LEAVES. The experimental leaf stage, work registration, and flat-memory climb have separate proofs. This result concerns the cut branch's repeated alternating scratch reduction and placement of retained tops, distinct from the full-level buffer in #1025.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/merkle.rs#L80-L115",
+      "relationship": "Source of the direct branch, chunk reduction and copy into the retained level."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/982",
+      "relationship": "Leaf byte staging is an input primitive here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/985",
+      "relationship": "Registration and completion decisions are outside this write proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1025",
+      "relationship": "Nodes::climb writes full flat levels. absorb_bytes instead alternates fixed scratch halves and deposits only each chunk's tops."
+    }
+  ],
+  "research_direction": "Experimental leanVM Merkle commitment block absorption and retained-level initialization.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/merkle.rs#L80-L115",
+        "title": "Experimental MerkleBuilder::absorb_bytes",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "The model transcribes the 256-cell chunk, two alternating scratch halves, sequential chunk deposits and cut-zero branch.",
+        "priority_evidence": "Pinned blob 2b1b917ef2fb039f5689f64c3b1e92e23e3bc02c, fetched at b813e679."
+      }
+    ],
+    "discovery_basis": "Compared the pinned cut branch with the full-level initializer and identified its separate reusable scratch and retained-output loop."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-merkle-absorb-scratch.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-merkle-absorb-scratch.json --lean with the pinned tools. Selected theorem MA.absorb_correct. Lean 4.36.0 trust-zero and warnings-as-errors compilation and native canonical export were run locally."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the pinned functional transcription, alternating scratch and complete retained-block output proofs. Rust implementation is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The hash primitives supply leaf digests and adjacent-pair hashes by contract. The model concerns level-relative output cells after a valid aligned block claim. It assumes representable arithmetic and exclusive access. Byte casts, shape rejection, registration, complete handoff effects and external scheduling are not modeled. No Merkle binding or runtime claim is made."
+}
