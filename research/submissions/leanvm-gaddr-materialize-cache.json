@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove leanVM generator address materialization preserves cached values",
+  "claim": "A generator address resolves to its monoid value through the constant-only, zero-shift, exact memo hit, direct multiplication and cached predecessor branches. Inserting the result preserves the materialization invariant.",
+  "novelty": "All-state PR and research searches for GAddr materialize and mat_cells found no proof of this cache invariant.",
+  "prior_art": [],
+  "research_direction": "Use the invariant in compiler simulation and optimization proofs that replace address calculations with cached cells or combine shifts.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the pinned Rust operation and callers against existing submissions and proved its reusable interface in Lean.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/zkdsl_compiler/src/lower/mem.rs#L308-L341",
+        "title": "Generator address lowering and predecessor reuse",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob 2ecbc9f0f2885bb973de9f4bd7bd153a7c15419a at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/zkdsl_compiler/src/lower.rs#L1027-L1065",
+        "title": "Expression lowering consumers",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob aeffbf62a39dee5b551b31d1e51cedaac2cf17ef at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-gaddr-materialize-cache.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-gaddr-materialize-cache.json --lean. The selected theorem is GAddrMaterialize.materialize_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the Lean model and proof. Rust sources are attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model assigns values to cells, models representable exponent arithmetic with Nat, and assumes the incoming memo cells have the stated values. It does not model the frame allocator or instruction scheduling."
+}
