@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove sparse NTT sweeps match dense results on live rows",
+  "claim": "Given sorted in-range live rows, each sparse sweep selects every live-hit block exactly once and only selects in-range blocks. For any block-local kernel and descending sweep widths, sparse and dense executions agree on all live rows. The first sweep uses the separate source, each later touched block lies in an earlier touched ancestor, and rows outside the first live closure retain their destination value. An empty schedule returns the source.",
+  "novelty": "All-state GitHub and research-branch searches found nearby LDE source/sink modeling, query row grouping, and WHIR transpose models. The selected theorem covers the forward NTT's live-block sweep selection and in-place read invariant across the full decreasing-width schedule.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1023",
+      "relationship": "Pass input/output modeling treats run_layers as an extensional kernel."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1110",
+      "relationship": "Separate gathered row transport and twiddle-address calculation."
+    }
+  ],
+  "research_direction": "Refine sparse experimental leanVM NTT block scheduling and data initialization.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Followed the block-local kernel boundary of the experimental deep pass into the first-source and later-in-place branches of run_layers.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/layers.rs#L17-L121",
+        "title": "Experimental NTT run_layers and for_each_block",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Source for shifted sorted-live grouping, block preservation and source switching.",
+        "priority_evidence": "Git blob e517e708ca39c78ac3f385d54d86eadfbbf999a9 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-ntt-sparse-layer-block-safety.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-ntt-sparse-layer-block-safety.json --lean with pinned tools. The selected theorem is SL.sparse_layers_correct. Local Lean 4.36.0 trust-zero with warnings as errors and native canonical rendering were run."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the block grouping, ancestor and dense-refinement proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model is parametric in the descending sweep schedule and in block-local kernels, including indexed twiddle choices. It models shifted indices as natural-number division and contiguous equal-block runs by suppressing repeated adjacent keys. The selected theorem does not establish butterfly arithmetic, usize arithmetic, pointer operations, or SIMD execution."
+}
