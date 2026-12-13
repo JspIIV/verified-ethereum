@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove leanVM inline tail-return decomposition",
+  "claim": "The inline body splitter returns the original prefix, line number and values exactly when the body ends in that return and every earlier statement recursively belongs to the allowed expansion grammar.",
+  "novelty": "Searches on 2026-12-13 for split_tail_return, stmt_inline_safe and inline admission in all PR states and research found no proof of the recursive admission and exact split contract.",
+  "prior_art": [],
+  "research_direction": "Connect compiler admission checks to simulations of inlined bodies that preserve the tail return line and values.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the pinned Rust implementation and caller with earlier submissions and formalized the interface in Lean.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/zkdsl_compiler/src/lower/call.rs#L27-L57",
+        "title": "Allowed statement kinds and tail split",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or production consumer of the modeled interface.",
+        "priority_evidence": "Git blob 73a30ec6ca230ba7f9f5af20792a3b9fc66e4d79 at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/zkdsl_compiler/src/lower/call.rs#L309-L327",
+        "title": "Inline call admission",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or production consumer of the modeled interface.",
+        "priority_evidence": "Git blob 73a30ec6ca230ba7f9f5af20792a3b9fc66e4d79 at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/zkdsl_compiler/src/lower/call.rs#L359-L382",
+        "title": "Compiler consumes the statements, return line and values",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or production consumer of the modeled interface.",
+        "priority_evidence": "Git blob 73a30ec6ca230ba7f9f5af20792a3b9fc66e4d79 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-inline-tail-split.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-inline-tail-split.json --lean. The selected theorem is InlineTail.split_tail_exact."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the Lean model and proof. Rust sources are attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The source kind test is represented by a boolean gate, and nested statement lists and branches are represented by binary trees. The model covers the body split and syntax gate. Later lowering and checks are outside its scope."
+}
