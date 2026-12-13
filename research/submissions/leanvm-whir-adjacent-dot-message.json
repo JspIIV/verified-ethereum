@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove WHIR adjacent dot kernels reconstruct the LSB round polynomial",
+  "claim": "The experimental eight-pair packed loop and scalar remainder produce the exact degree-zero and degree-two sums over adjacent pairs. With the endpoint claim, the compressed message reconstructs the direct product of the interpolated witness and weight lines at every challenge.",
+  "novelty": "All-state PR and research searches covered adjacent_dots, fold_and_msg_lsb and the experimental round kernel. Earlier quartic GKR and affine folding results establish different polynomial relations. This theorem covers the experimental WHIR LSB message, including its exact scalar remainder.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/whir.rs#L307-L370",
+      "relationship": "Pinned consumer-side or producer-side implementation reconstructed by the proof."
+    }
+  ],
+  "research_direction": "Reusable conformance lemmas for the pinned leanVM verifier and prover interfaces.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Matched the Rust operation sequence and its boundary cases to a direct mathematical specification that downstream proofs can reuse.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/whir.rs#L307-L370",
+        "title": "Prove WHIR adjacent dot kernels reconstruct the LSB round polynomial",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned source mapped to the Lean model.",
+        "priority_evidence": "Git blob f74c733f4cf77cd0206f99fde8cdbde7a1b4406f at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-whir-adjacent-dot-message.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-whir-adjacent-dot-message.json --lean. The selected theorem is AD.adjacent_dots_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the reusable Lean transcription and proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model assumes a common input length and exact reduced arithmetic in characteristic two. It abstracts lane instructions and thread scheduling, and does not model transcript sampling."
+}
