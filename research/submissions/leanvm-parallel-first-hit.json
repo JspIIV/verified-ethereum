@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove least-hit semantics for leanVM parallel batch search",
+  "claim": "Any order of ascending worker claims that covers the search range returns the least passing index or the no-hit sentinel. The proof accounts for stopping a claim after an earlier bound or after its first passing index.",
+  "novelty": "All-state and research searches for find_first and fetch_min found no formal minimum contract for the worker claim algorithm.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/733",
+      "relationship": "A DA-specific batching result. This proof provides a generic claim-scan minimum contract for worker partitions."
+    }
+  ],
+  "research_direction": "Reuse the least-hit contract when comparing sequential and pooled transcript grinding or replacing the chunk partition of a batch search.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the pinned Rust operation and callers against existing submissions and proved its reusable interface in Lean.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/parallel/src/lib.rs#L584-L609",
+        "title": "Worker claim search with a shared minimum",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob 3d5dc8ba7e2d6243aa23d668f48bd0ce0e651d69 at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/primitives/src/transcript.rs#L15-L22",
+        "title": "Experimental transcript search adapter",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob 4b45ecd02251b492b33e22f90387d1afdc674707 at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/fiat_shamir_prover/src/lib.rs#L179-L197",
+        "title": "Fiat-Shamir batch search consumer",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob 1a45da29303a1d14c9c6fe3474fe518835660238 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-parallel-first-hit.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-parallel-first-hit.json --lean. The selected theorem is ParallelFirstHit.find_first_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the Lean model and proof. Rust sources are attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model folds logical ascending claims and treats n as the no-hit bound. The result specifies the scheduler-level minimum under the given coverage condition. Rust atomics and memory ordering are outside the model."
+}
