@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove gathered NTT row and piece transport covers its window and preserves twiddle block indices",
+  "claim": "For every positive lane count and power-of-two gathered row/stride geometry, the GatheredPass constructor's piece width divides its scratch row exactly. The theorem proves complete piece inverse coordinates, optional stage allocation sizing, exact aligned Window first-row subtraction, and the contiguous source reads of gather. It decodes every written address back into its block, group row, residue and lane, and constructs valid inverse coordinates for every address in the entire window. Standard scatter writes contiguous pieces of a row, while staged mode maps each 64-word scratch row to the exact 8-residue by 8-lane destination octet. Every residue and lane is covered by that staged task/octet decomposition under the caller's alignment preconditions. For every sweep within the gathered layers, the native full-domain row shift equals the scratch transform's global block expression, proving that residue removal preserves the block index used to choose the twiddle. Six checks cover ordinary unaligned-width rows, streamed rows, staged geometry, nonzero block/task/octet indices and twiddle shifts.",
+  "novelty": "On 2026-12-13 searched all-state verified-ethereum PRs for GatheredPass, ntt/gathered.rs, ntt/kernels.rs, radix_layers and for_each_block, and searched the current research submissions for the exact source path and GatheredPass. No overlapping result was found. #973 proves pass planning, #975 standalone replication, #977 a different lane-major initializer in stage.rs, and #978 grouped codeword opening reconstruction. The gathered-pass group gather/scatter address spaces and its native twiddle-index equivalence are not proved by those results. This contribution covers the constructor and full group transport formulas together, rather than separate PRs for standard, streaming and staged variants.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/gathered.rs#L80-L228",
+      "relationship": "Constructor row/batch/piece geometry, gather source offsets, group run_layers call and complete row/piece scatter loops."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/563",
+      "relationship": "Stable commitment conformance explicitly excludes experimental prover code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/973",
+      "relationship": "Layer planner, with pass kernels and memory transport excluded."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/977",
+      "relationship": "Separate transpose_lane_major initializer. It neither addresses GatheredPass's row groups/piece strides nor proves its twiddle-block index identity. No artifact is imported."
+    }
+  ],
+  "research_direction": "leanVM experimental WHIR encoder conformance: gathered-pass row-group factorization, complete buffer transport and native twiddle-index preservation.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/gathered.rs#L80-L228",
+        "title": "GatheredPass constructor, gather and group",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "width/piece/stride/batch/stageLen transcribe constructor geometry. address is the direct row-major block/residue/group-row/lane specification; scatter transcribes dst+i*step*num_ntts+k*piece_stride+lane. The theorem gives their full inverse maps, proves Window-origin cancellation and gather's exact reads, and shows the native row shifts choose the scratch transform's block at every sweep.",
+        "priority_evidence": "Fixed track pin b813e679, gathered.rs blob 05a253605f9a8effe982575dccdcabcbc2528178; complete fetched source archived beside proof."
+      }
+    ],
+    "discovery_basis": "Selected the complete uncredited gathered-pass geometry and group transport after eliminating stable NTT and the prior experimental planner/replication/initializer/opening routines."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-ntt-gathered-row-transport.json",
+    "reproduce": "pnp check research/submissions/leanvm-ntt-gathered-row-transport.json --lean with pinned v7 tools. Selected theorem GL.gathered_layout_correct. Lean 4.36.0 trust-zero build, warnings as errors, six checks and allowed-axiom audit passed. Production-shaped native leanexport with the unchanged official renderer measured 24065 canonical bytes, statement hash 7d6d3d5e24ee33bd7a2445a4bd80e729dd466b639d12da6ecea92ca7587e1307. Hosted independent-kernel preflight remains required."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the pinned constructor/transport transcription, complete address/piece inverse proofs, window-origin and native twiddle-shift identities, checks and submission. Rust implementation is attributed to leanEthereum/leanVM. Mathlib and Lean core supply division, powers, lists and bitwise results."
+  },
+  "limitations": "The result proves layout and address transport for GatheredPass::new/gather/group, not field arithmetic or the overall encoder. It does not prove Stage::fill values, the butterfly kernels, run_layers' arithmetic, source-mode conversion or the reversed block execution order's alias argument. The aligned Window origin is represented as firstBlock*block_rows. Staged mode requires eight-divisible lane and residue counts; streamed standard mode requires eight-divisible lanes, matching caller geometry. Machine addresses are naturals with representability/nonoverflowing preconditions. Copy and streaming primitives are assumed to implement their addressed copies; pointer alignment, thread-pool behavior and Rust memory semantics are not modeled. No cache/runtime benefit is claimed."
+}
