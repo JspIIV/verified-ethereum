@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove leanVM compiler shared expression substitution respects comprehension scope",
+  "claim": "For every modeled expression, argument list, and ordered replacement list, the optional shared rewrite reports a replacement exactly when the direct traversal finds a variable with a matching active name. Its fallback value equals the direct simultaneous rewrite. List comprehension counters shadow matching substitutions in their body and leave range endpoints in the surrounding scope.",
+  "novelty": "All-state PR search and a current research-branch audit found a neighboring proof of textual placeholder substitution. This result covers parsed expression substitution, comprehension scoping, and the optional replacement flag.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/zkdsl_compiler/src/parser/subst.rs#L129-L200",
+      "relationship": "Pinned compiler source for the optional expression and argument-list substitution."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/368",
+      "relationship": "Textual placeholder handling before AST construction. The proof here starts with the AST."
+    }
+  ],
+  "research_direction": "Expression transformation conformance in the leanVM zkDSL compiler.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the optional recursive rewrite used for allocation avoidance with a total functional traversal that computes the rewritten AST and replacement flag.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/zkdsl_compiler/src/parser/subst.rs#L129-L200",
+        "title": "zkDSL compiler expression substitution",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Source correspondence for constructors, ordered first match, and list comprehension scope.",
+        "priority_evidence": "Git blob 4c045af478ebe48ff05c997643a94acd73aa3418 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-compiler-shared-expression-substitution.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-compiler-shared-expression-substitution.json --lean with the pinned tools. The selected theorem is SX.shared_substitution_correct. Local Lean 4.36.0 trust-zero with warnings as errors and native canonical rendering were run."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the functional transcription, the independent traversal, and the refinement proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The proof models observable expression values and the optional replacement flag. Nonbinding constructors encode their identity and immutable payload in an opaque natural tag. Lists encode empty and cons cases in the same tree syntax. Arc identity, mutable Vec allocation, statement substitution, name resolution, and semantic capture of replacement expressions are outside the model."
+}
