@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove exact WHIR novel-basis evaluation over offset coefficient slices",
+  "claim": "For every admitted coefficient slice, the experimental bit-scan evaluation equals a recursive least-significant-bit reference. Concatenating slices adds their evaluations at the correct absolute offset, splitting each monomial into low and high bit factors is exact, and the selected basis reads are in range.",
+  "novelty": "Searched all-state PRs and current research for novel_sum_at and offset coefficient windows. Existing novel-basis transform and terminal-geometry results concern domain evaluation or valid table sizes. This theorem addresses the independent explicit coefficient-slice evaluator used to remove the high polynomial share.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/whir.rs#L905-L920",
+      "relationship": "Pinned caller consumes the interface established by this proof."
+    }
+  ],
+  "research_direction": "Reusable conformance interface for pinned leanVM verifier and prover proofs.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Traced a pinned helper into its caller and isolated the exact algebraic and indexing contract needed by downstream conformance proofs.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/whir_induce.rs#L368-L385",
+        "title": "Prove exact WHIR novel-basis evaluation over offset coefficient slices",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned implementation used for the Lean transcription.",
+        "priority_evidence": "Git blob 9c80871000d3df0eba79e02c0635bb0342b43f08 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-whir-novel-coefficient-slice-eval.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-whir-novel-coefficient-slice-eval.json --lean. The selected theorem is NS.eval_novel_slice_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the reusable Lean model and conformance proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The basis values are supplied by the caller. The scan width models usize::BITS and the theorem assumes representable absolute coefficient addresses and available factors. Mixed multiplication is represented by exact ring operations after embedding. It excludes generation of the basis and the actual row fold."
+}
