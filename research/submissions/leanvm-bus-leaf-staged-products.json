@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental bus leaf products handle identity skips and partial tails",
+  "claim": "For any finite prefix of active leaves and a span of staging positions, the experimental identity-skip stage initializes every exposed product of four or sixteen leaves with the exact product, treating missing leaves as one. The same result holds for the serial two-level tail calculation for all suffix lengths, and its second output length is exactly the ceiling of length divided by sixteen.",
+  "novelty": "All-state PR and research searches covered build_leaves, padded_products, SKIP_IDENTITY and the experimental four/sixteen-product arrays. Existing bus proofs address tuple fingerprints, products and the verifier claim. This theorem validates the distinct intermediate arrays built by the experimental chunk and tail paths.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/552",
+      "relationship": "Honest bus phase and verifier balance. This theorem addresses the experimentally staged intermediate product levels."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/leaf.rs#L301-L319",
+      "relationship": "Tail helper, including its identity behavior for an empty last group."
+    }
+  ],
+  "research_direction": "Experimental leanVM cached bus-product level construction and padding.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Traced identity-skipping cached products and the two padded_products calls used for the serial remainder.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/leaf.rs#L409-L501",
+        "title": "Experimental bus leaf product staging and tail",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Source for the rounded live prefix, two-stage cached products and exact tail lengths.",
+        "priority_evidence": "Git blob 5e1077054219673f6ee7a0e21d5c15590fd655fb at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-bus-leaf-staged-products.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-bus-leaf-staged-products.json --lean with pinned tools. The selected theorem is LP.build_leaf_products_correct. Local Lean 4.36.0 trust-zero with warnings as errors and native canonical rendering were run."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the staged and tail product models and the exactness proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model assumes the leaf prefix supplied to staging or the serial tail and abstracts the arithmetic kernel as exact multiplication. It covers the per-stage output intervals and the two-level serial products. It excludes coordinate evaluation, cross-task allocation and streaming stores."
+}
