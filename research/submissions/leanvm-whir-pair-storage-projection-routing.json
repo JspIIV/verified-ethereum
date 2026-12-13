@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental WHIR pair initialization and projection slot routing",
+  "claim": "Under the folded-block read contract, every experimental write_pairs output cell is initialized from its exact folded lane and coefficient, including zero for the missing lane of a final odd pair. The low and high storage phases partition the destination by coefficient. Every X F and selected fresh projection uses the prescribed in-range pair of low and high limb slots and preserves its flat lane-term index.",
+  "novelty": "All-state PR and research searches for write_pairs, projection slots and fresh terms found previous proofs of the repeat guard and projection task partitioning. This proof covers the separate write_pairs packed-buffer and six-slot result layout.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/441",
+      "relationship": "Repeat guard and X multiplication. This theorem assumes folded values and addresses destination and projection placement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1117",
+      "relationship": "Projection task grouping. This theorem concerns the consumer's paired arrays and projection slot routing."
+    }
+  ],
+  "research_direction": "Experimental WHIR fold output initialization and projection geometry.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Traced write_pairs from block-owned low writes to the scalar high tail and the subsequent six-slot limb recombination.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/whir_lanes.rs#L264-L369",
+        "title": "Experimental WHIR write_pairs",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned low/high writes, odd-lane zero handling and projection slot addressing.",
+        "priority_evidence": "Git blob 80550d9a6f17cca022e43aa45415639cf0074327 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-whir-pair-storage-projection-routing.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-whir-pair-storage-projection-routing.json --lean. The selected theorem is WP.write_pairs_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the storage and projection routing model and correctness proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model assumes the valid low-subblock partition, the folded-block read contract, representable geometry, and the supplied fresh-mask length. It verifies visible values and addresses. Streaming stores, task ordering, repeat detection, and projection arithmetic are outside its scope."
+}
