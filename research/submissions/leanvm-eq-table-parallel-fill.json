@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental parallel equality fill writes every seeded table value",
+  "claim": "For every seed and point, the modeled recursive parallel equality fill returns the exact seeded value at every table index. For the large-table branch, task, row, four-wide batch and lane coordinates decompose each output index and select the correct recursively built high factor and cached low factor.",
+  "novelty": "All-state PR and research branch searches for fill_eq_table and fill_eq_doubling found a credited serial construction. This result addresses the separate experimental recursive large-table path with a 10-variable low cache and exact four-wide row writeback.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/253",
+      "relationship": "Serial equality construction, used as the small-branch reference here."
+    }
+  ],
+  "research_direction": "Experimental leanVM multilinear evaluation and equality-weight table conformance.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the recursive high table, cached low factor, and row writeback with the seeded direct table.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/primitives/src/multilinear.rs#L52-L84",
+        "title": "Experimental seeded parallel equality-table fill",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned algorithm and index constraints for the selected theorem.",
+        "priority_evidence": "Git blob 72864360a6210d3e906dda2861246f5ba8d0f392 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-eq-table-parallel-fill.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-eq-table-parallel-fill.json --lean with pinned tools. The selected theorem is EF.fused_fill_correct. Local Lean 4.36.0 trust-zero with warnings as errors and native canonical rendering were run."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the Lean model and conformance proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The mathematical model assumes exact arithmetic and the standard sequential equality construction. It covers recursive factorization and four-lane output indices, excluding SIMD machine behavior, allocation and parallel scheduling."
+}
