@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental GKR identity-run partition and parent interval exactness",
+  "claim": "Given ordered valid disjoint identity intervals, each row of a requested window occurs in exactly one emitted run and its tag equals direct identity-interval membership. Rows outside the window are omitted. At any positive parent width, a coarsened interval covers a parent precisely when a single input interval contains its full child interval.",
+  "novelty": "All-state PR and research branch searches for coarsen and identity runs found no matching proof. The previous bus product proof computes values of four- and sixteen-leaf products. This theorem instead proves geometry and labels used to skip identity rows while forming round messages.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1141",
+      "relationship": "Product and padding values. The present proof covers the separate GKR interval routines."
+    }
+  ],
+  "research_direction": "Experimental GKR identity-row skipping correctness.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Followed the ranges of known identity rows into the interval coarsening and window iterator used by GKR kernels.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/gkr.rs#L224-L256",
+        "title": "Experimental GKR coarsen and runs",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Models ceil/floor projection, clipping, gaps, and range tagging.",
+        "priority_evidence": "Git blob 507db516a3facffd85485f07eb73ec2569b8e9f8 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-gkr-identity-run-partition.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-gkr-identity-run-partition.json --lean. The selected theorem is IR.identity_runs_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the interval model and exactness proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The endpoints are mathematical natural numbers. The model abstracts binary partition_point as ordered prefix skipping and computes the same emitted row labels. It neither coalesces adjacent input intervals nor assumes adjacent intervals are coalesced. Field arithmetic and vector kernels are outside the model."
+}
