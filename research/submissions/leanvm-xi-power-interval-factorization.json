@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove leanVM table challenge powers partition and factor through bus totals",
+  "claim": "For any per-table constraint counts, the running-offset pass allocates contiguous disjoint challenge-power intervals, followed by one shared power per bus tree. The shared-weight bus sum factors exactly through the independently accumulated total of each bus tree.",
+  "novelty": "All-state PR and research searches covered xi_offsets, xi power ranges and xi batching. The existing five-power census fixes the current table configuration. This theorem identifies the variable-size allocator and shared suffix law for arbitrary table and bus layouts.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1106",
+      "relationship": "Fixed-shape power census. The present proof covers the variable allocation and shared suffix factorization."
+    }
+  ],
+  "research_direction": "Reusable interfaces for leanVM table sumcheck and WHIR proof construction.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Matched the pinned update loop to the address and algebraic invariants consumed by subsequent proof stages.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/constraints.rs#L62-L71",
+        "title": "Identity-offset scan",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust operation transcribed by the Lean formalization.",
+        "priority_evidence": "Git blob 2e8b821be3914e4d4df936cb14d142d7a2753398 at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/cpu/mod.rs#L124-L171",
+        "title": "Production identity slices and shared bus powers",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust operation transcribed by the Lean formalization.",
+        "priority_evidence": "Git blob 74ddd8070de5cb1cd46a3ea78d50316ad168a470 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-xi-power-interval-factorization.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-xi-power-interval-factorization.json --lean. The selected theorem is XI.xi_allocation_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the reusable Lean model and conformance proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The arithmetic uses mathematical exponent indices and exact semiring operations. It assumes representable source sizes and excludes challenge sampling and soundness."
+}
