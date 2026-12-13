@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove leanVM bus coordinate rebasing preserves evaluation and table bounds",
+  "claim": "Shifting a table's committed columns into the global witness preserves every coordinate evaluation under the corresponding local assignment. Constants, index values, and public columns remain in their original namespaces. Every shifted committed reference lies within the declared table window, and successive offsets compose.",
+  "novelty": "Searched all-state PRs and current research for offset_coords, offset_coord and bus-coordinate rebasing. Existing layout results cover column sizes and slot placement. This theorem bridges declaration-local expression evaluation to the global tuple interpretation used by all table channels.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/cpu/layout.rs#L318-L333",
+      "relationship": "Pinned caller consumes the interface established by this proof."
+    }
+  ],
+  "research_direction": "Reusable conformance interface for pinned leanVM verifier and prover proofs.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Traced a pinned helper into its caller and isolated the exact algebraic and indexing contract needed by downstream conformance proofs.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/cpu/layout.rs#L101-L115",
+        "title": "Prove leanVM bus coordinate rebasing preserves evaluation and table bounds",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned implementation used for the Lean transcription.",
+        "priority_evidence": "Git blob c58c33ca1f0370fa8dc9e696409bc7847b7c304b at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-bus-committed-coordinate-rebasing.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-bus-committed-coordinate-rebasing.json --lean. The selected theorem is CO.offsets_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the reusable Lean model and conformance proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "Uses mathematical natural indices and exact operations at a fixed row. The committed column, scaled column, and product variants share an optional power and an ordered index list, with their evaluation equations proved in committed_forms. Nested sums are represented as binary addition with zero for an empty sum. Memory, overflow, and proof-system soundness are outside the model."
+}
