@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove ordered leanVM WHIR extension-field row openings",
+  "claim": "Packing row-major extension symbols into adjacent low and high words doubles the element length. Reading rows with the doubled stride and pairing consecutive words returns the original symbol rows in query order, including repetitions.",
+  "novelty": "All-state PR and research searches for ligero_commit_ext, opened_words and extension-row opening found no proof of this limb-order adapter.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1196",
+      "relationship": "WHIR pair storage projection in the fold stage. This proof is about extension symbol transport across the recursive commitment's Merkle leaf adapter."
+    }
+  ],
+  "research_direction": "Use this equality to replace the word adapter with extension-symbol rows in recursive WHIR opening and verifier correspondence proofs.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the pinned Rust operation and callers against existing submissions and proved its reusable interface in Lean.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/whir_ntt_ext.rs#L27-L38",
+        "title": "Extension symbol word view",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob 2adfa039c2e2e41a24672360b4711a2ba27d085a at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/whir.rs#L184-L194",
+        "title": "Recursive witness row fetch",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob f74c733f4cf77cd0206f99fde8cdbde7a1b4406f at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/whir.rs#L193-L241",
+        "title": "Ordered opening and recursive commitment geometry",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob f74c733f4cf77cd0206f99fde8cdbde7a1b4406f at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/whir.rs#L849-L903",
+        "title": "Recursive prover consumes the packed commitment and opened rows",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned Rust implementation or documented consumer of the modeled interface.",
+        "priority_evidence": "Git blob f74c733f4cf77cd0206f99fde8cdbde7a1b4406f at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-whir-extension-row-opening.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-whir-extension-row-opening.json --lean. The selected theorem is WhirExtensionRows.opening_order."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the Lean model and proof. Rust sources are attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The codeword is a logical row-major list after encoding. Valid source callers supply complete rows and in-range queries. The theorem addresses the algebra-free layout adapter and assumes the fetched row data represents that codeword."
+}
