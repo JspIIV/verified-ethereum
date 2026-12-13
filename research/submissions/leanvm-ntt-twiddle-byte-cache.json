@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental NTT byte caches and radix-eight lookup reproduce direct twiddles",
+  "claim": "For every normalized-row tail and block index, the three cached byte subset sums below 2^24 equal direct bit scanning, including tails shorter than a byte. The large-block fallback is the direct scan. For any three row tails, the radix-eight routine reconstructs the same seven parent, child and grandchild twiddles in order using three row lookups and the prescribed child offsets.",
+  "novelty": "All-state searches for radix8, span_get and twiddle generation found the established stable NTT and LeanDA transform correspondence. The current research audit found no proof of the separate experimental byte subset-sum caches and the three-lookup radix-eight reconstruction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/272",
+      "relationship": "Stable subspace table and complete transform equivalence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/765",
+      "relationship": "LeanDA encoding arithmetic, using its selected transform."
+    }
+  ],
+  "research_direction": "Exact experimental additive NTT twiddle selection and radix-eight lookup reduction.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the byte-table and radix-eight child lookup code with per-bit subset sums on normalized row tails.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/pcs/src/ntt/twiddles.rs#L33-L131",
+        "title": "Experimental NTT span_get, byte tables and radix8",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Transcribes the three eight-bit lookup contributions, cutoff, fallback and child-offset formulas.",
+        "priority_evidence": "Git blob 5d99c9ea5d7ab53824c70547f3e5eb930924c2ba at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-ntt-twiddle-byte-cache.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-ntt-twiddle-byte-cache.json --lean with pinned tools. The selected theorem is TC.rad_twiddles_correct. Local Lean 4.36.0 trust-zero with warnings as errors and native canonical rendering were run."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the lookup and child-offset formalization. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model begins with the three normalized rows, omitting their leading one as in span_get. Missing tail elements contribute zero. For Rust correspondence the direct child-offset accesses require the row entries guaranteed by a valid radix-eight layer. It excludes row construction, field representation, machine arithmetic and butterfly evaluation."
+}
