@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental AIR product grouping preserves the quadratic form",
+  "claim": "Canonical orientation, merging identical products, removal of zero-weight edges and grouping by a shared column preserve the exact quadratic evaluator. Each grouping step removes a nonempty incident set, so the algorithm runs within the available edge count.",
+  "novelty": "All-state PR and research searches covered grouped_form_reproduces_the_summand, grouped AIR forms and the experimental form constructor. Previous table soundness and bus batching work supplies the input form. This result concerns the separate representation consumed by vectorized AIR folds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/constraints.rs#L82-L152",
+      "relationship": "Pinned consumer-side or producer-side implementation reconstructed by the proof."
+    }
+  ],
+  "research_direction": "Reusable conformance lemmas for the pinned leanVM verifier and prover interfaces.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Matched the Rust operation sequence and its boundary cases to a direct mathematical specification that downstream proofs can reuse.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/constraints.rs#L82-L152",
+        "title": "Prove experimental AIR product grouping preserves the quadratic form",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned source mapped to the Lean model.",
+        "priority_evidence": "Git blob 2e8b821be3914e4d4df936cb14d142d7a2753398 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-air-greedy-product-grouping.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-air-greedy-product-grouping.json --lean. The selected theorem is AG.greedy_air_product_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the reusable Lean transcription and proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The theorem covers quadratic grouping and assumes the valid Rust input column envelope for correspondence with the greedy scan. It models exact field evaluation and excludes vector arithmetic and the serialized sumcheck."
+}
