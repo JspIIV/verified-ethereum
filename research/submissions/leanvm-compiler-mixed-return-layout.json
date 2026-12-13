@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove leanVM mixed scalar and StackBuf return layout",
+  "claim": "For matching scalar and StackBuf returns, the modeled compiler writes the flattened return sequence exactly once starting at ABI offset 2 plus argument width and emits the return jump. Mismatched shape or arity fails in the model. The main-case early return emits no ABI return writes.",
+  "novelty": "All-state PR and research searches for lower_return, return shapes and the flattened StackBuf return area found no matching result. The existing scalar dispatch proof assumes scalar layouts and does not cover the mixed-width callee return emitter.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/zkdsl_compiler/src/lower/call.rs#L411-L447",
+      "relationship": "Pinned Rust implementation modeled by the theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1139",
+      "relationship": "Fused scalar dispatch only. The present result handles mixed-width callee returns."
+    }
+  ],
+  "research_direction": "Conformance of the pinned experimental prover or compiler with its mathematical model.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the shape-driven callee return cursor and stack copy loop with a direct flattened ABI result.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/zkdsl_compiler/src/lower/call.rs#L411-L447",
+        "title": "zkDSL lower_return",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Source for the operation sequence and its emitted values.",
+        "priority_evidence": "Git blob 73a30ec6ca230ba7f9f5af20792a3b9fc66e4d79 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-compiler-mixed-return-layout.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-compiler-mixed-return-layout.json --lean. The selected theorem is MR.mixed_returns_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the Lean transcription and conformance proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model starts from lowered scalar values and the retrieved contents of each StackBuf. It assumes valid nonoverflowing frame geometry, and excludes expression evaluation, execution of emitted copy instructions, and the front-end rejection of valued returns in main."
+}
