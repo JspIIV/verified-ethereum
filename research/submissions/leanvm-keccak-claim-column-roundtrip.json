@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental Keccak claim routing has an exact inverse and disjoint slot addresses",
+  "claim": "For every table base, the experimental Keccak routing function and its inverse identify exactly the routed input, output and spare columns. Ordinary intermediate state slots are excluded from the local column image. Each slot opening has bounded nonaliasing stack addresses, for any instance-point width.",
+  "novelty": "All-state PR and current research searches covered keccak_value, spare_local and KeccakLane. Existing kappa-source and honest-opening records concern layout sizes or stable prover claims. This theorem gives the experimental per-column routing a two-way contract and proves the downstream stack-offset addresses are disjoint.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/cpu/layout.rs#L50-L99",
+      "relationship": "Pinned routine and its interface, proved by the submitted theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/806",
+      "relationship": "Stable prover kappa-source classification. This result covers the experimental inverse routing and address separation."
+    }
+  ],
+  "research_direction": "Reusable conformance interface for leanVM proof consumers.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Followed the pinned routine into its consuming proof stage and isolated the exact indexing or evaluation identity needed by downstream proofs.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/cpu/layout.rs#L50-L99",
+        "title": "Pinned experimental column router",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned source corresponding to the scoped Lean model.",
+        "priority_evidence": "Git blob c58c33ca1f0370fa8dc9e696409bc7847b7c304b at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/tables.rs#L842-L860",
+        "title": "Column constants",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned source corresponding to the scoped Lean model.",
+        "priority_evidence": "Git blob 64cc9481f294b037854d5e24f2ccd8dc1c5fdcdb at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/verifier/src/layout.rs#L78-L84",
+        "title": "Pinned Keccak depth",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned source corresponding to the scoped Lean model.",
+        "priority_evidence": "Git blob 925a5157ad98cca66c773ef4f6c3bee18e0a136f at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/cpu/mod.rs#L398-L420",
+        "title": "Virtual column claim-to-slot adapter",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned source corresponding to the scoped Lean model.",
+        "priority_evidence": "Git blob 74ddd8070de5cb1cd46a3ea78d50316ad168a470 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-keccak-claim-column-roundtrip.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-keccak-claim-column-roundtrip.json --lean. The selected theorem is KC.keccak_column_routing_correct."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the reusable model and conformance proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The table widths and slot counts use the pinned depth of twelve and 25 state lanes. The model uses natural indices and assumes representable address arithmetic. It does not prove witness values or the Keccak permutation."
+}
