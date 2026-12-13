@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove GKR vertical groups round-trip to row storage with exact identity padding",
+  "claim": "Under the skipped-group identity invariant, the modeled grouped load and scalar writeback recover every row child of the original table with identity padding. The theorem derives the exact register and lane indices for each row-child pair and proves that skipped groups do not need initialized payloads.",
+  "novelty": "All-state PR and research searches covered vertical::to_rows and grouped GKR loading. Prior identity-run work classifies intervals. This proof checks the separate load-to-row storage refinement used to cross from the vector state to scalar processing.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/gkr.rs#L563-L586",
+      "relationship": "Pinned routine and its interface, proved by the submitted theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1193",
+      "relationship": "Identity interval partition. This result covers the separate transposed layout and assumes the identity-group invariant."
+    }
+  ],
+  "research_direction": "Reusable conformance interface for leanVM proof consumers.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Followed the pinned routine into its consuming proof stage and isolated the exact indexing or evaluation identity needed by downstream proofs.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/gkr.rs#L563-L586",
+        "title": "Vertical GKR group load",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned source corresponding to the scoped Lean model.",
+        "priority_evidence": "Git blob 507db516a3facffd85485f07eb73ec2569b8e9f8 at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/gkr.rs#L779-L796",
+        "title": "Vertical GKR to_rows",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned source corresponding to the scoped Lean model.",
+        "priority_evidence": "Git blob 507db516a3facffd85485f07eb73ec2569b8e9f8 at b813e679."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/primitives/src/field/x8.rs#L128-L138",
+        "title": "Logical register layout",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Pinned source corresponding to the scoped Lean model.",
+        "priority_evidence": "Git blob e9f1e4c1a9bc8ecc5827403be392fdceeba32ef0 at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-gkr-vertical-group-roundtrip.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-gkr-vertical-group-roundtrip.json --lean. The selected theorem is GR.vertical_group_roundtrip."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the reusable model and conformance proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model assumes that load_runs has its declared logical lane layout and that skipped groups contain only implicit identity entries. It excludes machine intrinsics and concurrent store execution."
+}
