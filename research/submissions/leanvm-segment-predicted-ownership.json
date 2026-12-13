@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Prove experimental segment predictions partition frame and heap ranges",
+  "claim": "For a predicted loop, advancing by a segment width gives the exact affine frame and heap coordinates and one pop per iteration on the selected stream. Splitting a range at any interior boundary gives disjoint adjacent frame ranges and disjoint adjacent heap ranges, even after lower-bound clipping. The predicted argument rows occupy their declared positions in each frame, preserve state and count, and advance their words by the stored ratio.",
+  "novelty": "All-state PR and current research searches found no segment prediction proof. Chunked trace append addresses later trace storage and counter rebasing. This theorem checks segment ownership before parallel execution and the recurrence of predicted input values.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/cpu/segments.rs#L61-L173",
+      "relationship": "Pinned Prediction start, own and args routines."
+    }
+  ],
+  "research_direction": "Experimental leanVM speculative execution, affine segment input and ownership invariants.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Compared the affine predicted start coordinates with the half-open ownership ranges and the multiplicative argument extrapolation.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/experimental_prover/lean_vm_core/src/cpu/segments.rs#L61-L173",
+        "title": "Experimental interpreter loop prediction",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Source for extrapolated starts, clipping, and argument cell construction.",
+        "priority_evidence": "Git blob 30ebe16f8d439d25eb78922076abd353f642ce5f at b813e679."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-segment-predicted-ownership.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-segment-predicted-ownership.json --lean with pinned tools. The selected theorem is SP.prediction_correct. Local Lean 4.36.0 trust-zero with warnings as errors and native canonical rendering were run."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "JspIIV contributes the affine and ownership models and the argument recurrence proof. Rust source is attributed to leanEthereum/leanVM."
+  },
+  "limitations": "The model starts from a valid predictor, with unique in-frame argument offsets, representable arithmetic and the selected stream delta. Frame ranges and heap ranges are each independently partitioned. It does not establish cross-kind separation, validity of the predictor on arbitrary executions, pipeline rollback or Rust concurrency semantics."
+}
